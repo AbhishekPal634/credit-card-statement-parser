@@ -5,6 +5,7 @@
 
 import { parseHdfcStatement, isHdfcStatement } from "./hdfcParser.js";
 import { parseIciciStatement, isIciciStatement } from "./iciciParser.js";
+import { parseAxisStatement, isAxisStatement } from "./axisParser.js";
 
 // Supported banks configuration
 export const SUPPORTED_BANKS = {
@@ -21,8 +22,8 @@ export const SUPPORTED_BANKS = {
     validator: null,
   },
   "Axis Bank": {
-    parser: null, // To be implemented
-    validator: null,
+    parser: parseAxisStatement,
+    validator: isAxisStatement,
   },
   "Kotak Mahindra Bank": {
     parser: null, // To be implemented

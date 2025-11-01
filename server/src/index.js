@@ -8,13 +8,9 @@ import cors from "cors";
 import dotenv from "dotenv";
 import statementRoutes from "./routes/statementRoutes.js";
 
-// Load environment variables
 dotenv.config();
-
-// Initialize Express app
 const app = express();
 
-// Get port from environment or use default
 const PORT = process.env.PORT || 5000;
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
 
@@ -46,7 +42,6 @@ app.get("/", (req, res) => {
       health: "GET /api/health",
       parseStatement: "POST /api/parse-statement",
     },
-    documentation: "See README.md for API documentation",
   });
 });
 
@@ -86,11 +81,11 @@ app.use((err, req, res, next) => {
 // Start server
 app.listen(PORT, () => {
   console.log("\n" + "=".repeat(60));
-  console.log("✅ Credit Card Statement Parser Server");
+  console.log("Credit Card Statement Parser Server");
   console.log("=".repeat(60));
-  console.log(`🚀 Server running on: http://localhost:${PORT}`);
-  console.log(`🌐 Client URL: ${CLIENT_URL}`);
-  console.log(`📝 Environment: ${process.env.NODE_ENV || "development"}`);
+  console.log(`Server running on: http://localhost:${PORT}`);
+  console.log(`Client URL: ${CLIENT_URL}`);
+  console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
   console.log("=".repeat(60) + "\n");
 });
 

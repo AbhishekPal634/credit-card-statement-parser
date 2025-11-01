@@ -65,7 +65,7 @@ router.post("/parse-statement", upload.single("file"), async (req, res) => {
     if (!isBankSupported(bankName)) {
       return res.status(400).json({
         success: false,
-        error: `Bank "${bankName}" is not supported. Supported banks: HDFC Bank, ICICI Bank, State Bank of India, Axis Bank, Kotak Mahindra Bank.`,
+        error: `Bank "${bankName}" is not supported. Supported banks: HDFC Bank, ICICI Bank, Axis Bank.`,
       });
     }
 
@@ -73,7 +73,7 @@ router.post("/parse-statement", upload.single("file"), async (req, res) => {
     if (!isParserAvailable(bankName)) {
       return res.status(501).json({
         success: false,
-        error: `Parser for "${bankName}" is not yet implemented. Currently only HDFC Bank is supported.`,
+        error: `Parser for "${bankName}" is not yet implemented. Supported banks: HDFC Bank, ICICI Bank, Axis Bank.`,
       });
     }
 
@@ -83,15 +83,6 @@ router.post("/parse-statement", upload.single("file"), async (req, res) => {
     // Parse PDF to extract text
     const pdfData = await pdfParse(dataBuffer);
     const extractedText = pdfData.text;
-
-    // Optional: Auto-detect bank for validation
-    const detectedBank = detectBank(extractedText);
-    if (detectedBank && detectedBank !== bankName) {
-      console.warn(
-        `Warning: Selected bank "${bankName}" but detected "${detectedBank}"`
-      );
-      // You can choose to return an error or warning here
-    }
 
     // Get appropriate parser
     const parser = getParser(bankName);
