@@ -16,7 +16,7 @@ A full-stack web application for parsing credit card statements from PDF files. 
 | Bank                | Status         |
 | ------------------- | -------------- |
 | HDFC Bank           | ✅ Implemented |
-| ICICI Bank          | ⏳ Coming Soon |
+| ICICI Bank          | ✅ Implemented |
 | State Bank of India | ⏳ Coming Soon |
 | Axis Bank           | ⏳ Coming Soon |
 | Kotak Mahindra Bank | ⏳ Coming Soon |

@@ -4,6 +4,7 @@
  */
 
 import { parseHdfcStatement, isHdfcStatement } from "./hdfcParser.js";
+import { parseIciciStatement, isIciciStatement } from "./iciciParser.js";
 
 // Supported banks configuration
 export const SUPPORTED_BANKS = {
@@ -12,8 +13,8 @@ export const SUPPORTED_BANKS = {
     validator: isHdfcStatement,
   },
   "ICICI Bank": {
-    parser: null, // To be implemented
-    validator: null,
+    parser: parseIciciStatement,
+    validator: isIciciStatement,
   },
   "State Bank of India": {
     parser: null, // To be implemented
