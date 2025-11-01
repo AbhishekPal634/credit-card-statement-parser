@@ -4,12 +4,12 @@ A full-stack web application for parsing credit card statements from PDF files. 
 
 ## 🚀 Features
 
-- **Multi-Bank Support** - Currently supports HDFC Bank, with architecture ready for more banks
+- **Multi-Bank Support** - Modular architecture for easy bank addition
 - **Smart PDF Parsing** - Extracts statement date, card number, due date, and payment amounts
-- **Modern UI** - Built with React, Tailwind CSS v4, and DaisyUI
-- **File Upload** - Drag-and-drop or click to upload PDF files
-- **Real-time Parsing** - Fast server-side PDF processing
-- **Responsive Design** - Works on desktop, tablet, and mobile devices
+- **Modern UI** - Built with React, Tailwind CSS, and DaisyUI
+- **File Upload** - Drag-and-drop or click to upload
+- **Real-time Processing** - Fast server-side PDF parsing
+- **Responsive Design** - Works on all devices
 
 ## 📋 Supported Banks
 
@@ -55,185 +55,105 @@ credit-card-statement-parser/
 
 ## 🛠️ Tech Stack
 
-### Frontend
+**Frontend:** React, Vite, Tailwind CSS, DaisyUI, Lucide Icons
 
-- **React 19.1.1** - UI library
-- **Vite 7.1.7** - Build tool and dev server
-- **Tailwind CSS v4.1** - Utility-first CSS
-- **DaisyUI 5.3** - Component library
-- **Lucide React** - Icon library
+**Backend:** Node.js, Express, Multer, pdf-parse, CORS
 
-### Backend
-
-- **Node.js** - Runtime environment
-- **Express.js 4.19** - Web framework
-- **Multer 1.4.5** - File upload handling
-- **pdf-parse 1.1.1** - PDF text extraction
-- **CORS 2.8.5** - Cross-origin support
-
-## 📦 Installation & Setup
+## 📦 Quick Start
 
 ### Prerequisites
 
-- Node.js 18+ installed
-- npm or yarn package manager
+- Node.js 18+
+- npm or yarn
 
-### 1. Clone the Repository
+### Installation
 
-```bash
-git clone <repository-url>
-cd credit-card-statement-parser
-```
+1. **Clone the repository**
 
-### 2. Install Backend Dependencies
+   ```bash
+   git clone https://github.com/AbhishekPal634/credit-card-statement-parser.git
+   cd credit-card-statement-parser
+   ```
 
-```bash
-cd server
-npm install
-```
+2. **Install dependencies**
 
-### 3. Install Frontend Dependencies
+   ```bash
+   # Backend
+   cd server && npm install
 
-```bash
-cd ../client
-npm install
-```
+   # Frontend
+   cd ../client && npm install
+   ```
 
-### 4. Configure Environment Variables
+3. **Configure environment** (optional - defaults work for local development)
 
-**Backend** (`server/.env`):
+   Backend (`server/.env`):
 
-```env
-PORT=3000
-CLIENT_URL=http://localhost:5173
-NODE_ENV=development
-```
+   ```env
+   PORT=3000
+   CLIENT_URL=http://localhost:5173
+   ```
 
-**Frontend** (`client/.env`):
+   Frontend (`client/.env`):
 
-```env
-VITE_API_URL=http://localhost:3000/api
-```
+   ```env
+   VITE_API_URL=http://localhost:3000/api
+   ```
 
-## 🚀 Running the Application
+4. **Run the application**
 
-### Start Backend Server
+   ```bash
+   # Terminal 1: Start backend
+   cd server && npm start
 
-```bash
-cd server
-npm start
-# Server runs on http://localhost:3000
-```
+   # Terminal 2: Start frontend
+   cd client && npm run dev
+   ```
 
-For development with auto-reload:
+5. **Open** `http://localhost:5173` in your browser
 
-```bash
-npm run dev
-```
+## 🎯 Usage
 
-### Start Frontend
+1. Select your bank from the dropdown
+2. Upload your credit card statement PDF (drag-and-drop or browse)
+3. Click "Parse Statement"
+4. View extracted information
 
-In a new terminal:
+## 📡 API
 
-```bash
-cd client
-npm run dev
-# Frontend runs on http://localhost:5173
-```
+### `POST /api/parse-statement`
 
-### Access the Application
-
-Open your browser and navigate to:
-
-```
-http://localhost:5173
-```
-
-## 🎯 How to Use
-
-1. **Select Your Bank** - Choose from the dropdown (currently only HDFC Bank is functional)
-2. **Upload Statement** - Drag and drop or click to browse for your PDF statement
-3. **Parse** - Click the "Parse Statement" button
-4. **View Results** - See extracted information displayed in a clean table
-
-## 📡 API Documentation
-
-### Base URL
-
-```
-http://localhost:3000/api
-```
-
-### Endpoints
-
-#### Parse Statement
-
-```http
-POST /api/parse-statement
-Content-Type: multipart/form-data
-
-Form Data:
-- file: PDF file (max 10MB)
-- bank: String (e.g., "HDFC Bank")
-```
-
-**Success Response (200):**
-
-```json
-{
-  "success": true,
-  "parsed": {
-    "provider": "HDFC Bank",
-    "statement_date": "23/10/2024",
-    "card_last4": "3388",
-    "payment_due_date": "12/11/2024",
-    "total_dues": "83,794.00",
-    "minimum_amount_due": "4,240.00"
-  }
-}
-```
-
-**Error Response:**
-
-```json
-{
-  "success": false,
-  "error": "Error message here"
-}
-```
-
-#### Health Check
-
-```http
-GET /api/health
-```
+**Request:** `multipart/form-data` with `file` (PDF) and `bank` (string)
 
 **Response:**
 
 ```json
 {
   "success": true,
-  "message": "Credit Card Parser API is running",
-  "timestamp": "2024-10-24T13:17:34.000Z"
+  "parsed": {
+    "provider": "Bank Name",
+    "statement_date": "DD/MM/YYYY",
+    "card_last4": "1234",
+    "payment_due_date": "DD/MM/YYYY",
+    "total_dues": "12,345.67",
+    "minimum_amount_due": "1,234.56"
+  }
 }
 ```
 
-## 🔧 Adding New Bank Parsers
+See `server/README.md` for complete API documentation.
 
-The system is designed for easy extension. To add a new bank:
+## 🔧 Adding New Banks
 
-### 1. Create Parser File
+### 1. Create Parser
 
-Create `server/src/parsers/newBankParser.js`:
+`server/src/parsers/yourBankParser.js`:
 
 ```javascript
-export function parseNewBankStatement(text) {
-  // Extract fields using regex patterns
-  const statement_date = text.match(/pattern/)?.[1] || null;
-  // ... extract other fields
-
+export function parseYourBankStatement(text) {
+  // Extract fields using regex
   return {
-    provider: "New Bank Name",
+    provider: "Your Bank",
     statement_date,
     card_last4,
     payment_due_date,
@@ -242,146 +162,90 @@ export function parseNewBankStatement(text) {
   };
 }
 
-export function isNewBankStatement(text) {
-  return /NEW\s+BANK/i.test(text);
+export function isYourBankStatement(text) {
+  return /YOUR\s+BANK/i.test(text);
 }
 ```
 
 ### 2. Register Parser
 
-Update `server/src/parsers/index.js`:
+`server/src/parsers/index.js`:
 
 ```javascript
-import { parseNewBankStatement, isNewBankStatement } from "./newBankParser.js";
+import {
+  parseYourBankStatement,
+  isYourBankStatement,
+} from "./yourBankParser.js";
 
 export const SUPPORTED_BANKS = {
-  // ... existing banks
-  "New Bank Name": {
-    parser: parseNewBankStatement,
-    validator: isNewBankStatement,
+  "Your Bank": {
+    parser: parseYourBankStatement,
+    validator: isYourBankStatement,
   },
+  // ... other banks
 };
 ```
 
 ### 3. Update Frontend
 
-Update `client/src/components/UploadCard.jsx`:
+`client/src/components/UploadCard.jsx`:
 
 ```javascript
-const BANKS = [
-  "HDFC Bank",
-  "New Bank Name", // Add here
-  // ... other banks
-];
+const BANKS = ["HDFC Bank", "Your Bank" /* ... */];
 ```
 
-That's it! The new bank is now supported.
+Done! The new bank is now supported.
 
-## 📝 Extracted Fields
+## 🏗️ Project Structure
 
-The parser extracts these fields from each statement:
+```
+├── client/          # React frontend
+│   ├── src/
+│   │   ├── components/
+│   │   └── App.jsx
+│   └── package.json
+├── server/          # Express backend
+│   ├── src/
+│   │   ├── parsers/      # Bank-specific parsers
+│   │   ├── middleware/   # File upload
+│   │   ├── routes/       # API endpoints
+│   │   └── index.js
+│   └── package.json
+└── sample_statements/
+```
 
-| Field                | Description               | Format     |
-| -------------------- | ------------------------- | ---------- |
-| `provider`           | Bank name                 | String     |
-| `statement_date`     | Statement generation date | DD/MM/YYYY |
-| `card_last4`         | Last 4 digits of card     | 4 digits   |
-| `payment_due_date`   | Payment deadline          | DD/MM/YYYY |
-| `total_dues`         | Total amount owed         | 12,345.67  |
-| `minimum_amount_due` | Minimum payment required  | 1,234.56   |
+## 🔒 Security
 
-## 🔒 Security Notes
-
-- Files are stored temporarily and deleted after processing
-- Max file size: 10MB
-- Only PDF files accepted
-- CORS configured for specific origin
-- No data persistence (files not stored)
+- Files deleted after processing
+- 10MB max file size
+- PDF-only uploads
+- CORS configured
+- No data persistence
 
 ## 🐛 Troubleshooting
 
-### Port Already in Use
+**Port in use:** Change `PORT` in `server/.env`
 
-```bash
-# Kill process on port 3000
-lsof -i :3000
-kill -9 <PID>
+**CORS errors:** Ensure `CLIENT_URL` matches frontend URL
 
-# Or change port in server/.env
-PORT=3001
-```
+**Parsing fails:** Check PDF is not encrypted and matches bank format
 
-### CORS Errors
+**Module errors:** Run `npm install` in both client and server directories
 
-Ensure `CLIENT_URL` in `server/.env` matches your frontend URL exactly:
+## 📚 Documentation
 
-```env
-CLIENT_URL=http://localhost:5173
-```
-
-### PDF Parsing Fails
-
-- Verify PDF is not password-protected or encrypted
-- Check that the PDF format matches the expected structure
-- Review regex patterns in the parser file
-
-### Module Not Found Errors
-
-```bash
-# Backend
-cd server && npm install
-
-# Frontend
-cd client && npm install
-```
-
-## 📚 Project Resources
-
-- **Frontend README**: `client/README.md` - Frontend-specific documentation
-- **Backend README**: `server/README.md` - API documentation
-- **Sample Statements**: `sample_statements/` - Test PDF files
-
-## 🎨 UI Features
-
-- **Glassmorphism effects** - Modern, translucent design elements
-- **Drag-and-drop upload** - Intuitive file selection
-- **Loading states** - Visual feedback during processing
-- **Error handling** - Clear error messages
-- **Responsive layout** - Adapts to all screen sizes
-- **Clean typography** - Google Fonts (Space Grotesk & Outfit)
-
-## 🚦 Development Status
-
-- ✅ Backend API structure
-- ✅ HDFC Bank parser
-- ✅ Frontend UI components
-- ✅ File upload system
-- ✅ Error handling
-- ⏳ Additional bank parsers
-- ⏳ Unit tests
-- ⏳ Database integration
-- ⏳ User authentication
+- `client/README.md` - Frontend details
+- `server/README.md` - API documentation
+- `sample_statements/` - Test files
 
 ## 🤝 Contributing
 
-To contribute:
-
 1. Fork the repository
 2. Create a feature branch
-3. Add your parser or feature
-4. Test thoroughly with sample statements
+3. Add your parser
+4. Test with sample statements
 5. Submit a pull request
 
 ## 📄 License
 
 ISC
-
-## 👨‍💻 Author
-
-Abhishek
-
-## 🙏 Acknowledgments
-
-- pdf-parse library for PDF text extraction
-- Tailwind CSS & DaisyUI for beautiful UI components
-- Express.js for robust backend framework
