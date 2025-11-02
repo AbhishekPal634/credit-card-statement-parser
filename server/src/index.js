@@ -7,6 +7,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import statementRoutes from "./routes/statementRoutes.js";
+import startKeepAlive from "../keepAlive.js";
 
 dotenv.config();
 const app = express();
@@ -87,6 +88,11 @@ app.listen(PORT, () => {
   console.log(`Client URL: ${CLIENT_URL}`);
   console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
   console.log("=".repeat(60) + "\n");
+
+  // Start keep-alive service for Render (only in production)
+  if (process.env.NODE_ENV === "production" && process.env.RENDER_URL) {
+    startKeepAlive();
+  }
 });
 
 // Handle graceful shutdown
