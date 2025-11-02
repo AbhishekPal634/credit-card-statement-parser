@@ -6,38 +6,65 @@
 import { parseHdfcStatement, isHdfcStatement } from "./hdfcParser.js";
 import { parseIciciStatement, isIciciStatement } from "./iciciParser.js";
 import { parseAxisStatement, isAxisStatement } from "./axisParser.js";
+import { parseSbiStatement, isSbiStatement } from "./sbiParser.js";
 
 // Supported banks configuration
-export const SUPPORTED_BANKS = {
-  "HDFC Bank": {
+const SUPPORTED_BANKS = {
+  hdfc: {
+    name: "HDFC Bank",
     parser: parseHdfcStatement,
-    validator: isHdfcStatement,
+    detector: isHdfcStatement,
   },
-  "ICICI Bank": {
+  icici: {
+    name: "ICICI Bank",
     parser: parseIciciStatement,
-    validator: isIciciStatement,
+    detector: isIciciStatement,
   },
-  "State Bank of India": {
-    parser: null, // To be implemented
-    validator: null,
-  },
-  "Axis Bank": {
+  axis: {
+    name: "Axis Bank",
     parser: parseAxisStatement,
-    validator: isAxisStatement,
+    detector: isAxisStatement,
   },
-  "Kotak Mahindra Bank": {
-    parser: null, // To be implemented
-    validator: null,
+  sbi: {
+    name: "State Bank of India",
+    parser: parseSbiStatement,
+    detector: isSbiStatement,
   },
+  // Add more banks here as needed
+  // kotak: { name: "Kotak Mahindra Bank", parser: parseKotakStatement, detector: isKotakStatement },
 };
 
 /**
+ * Normalize bank name to internal key
+ * Accepts either the short key (hdfc) or full name (HDFC Bank)
+ * @param {string} bankName - Bank name or key
+ * @returns {string|null} Normalized bank key or null if not found
+ */
+function normalizeBankName(bankName) {
+  // If it's already a valid key, return it
+  if (bankName in SUPPORTED_BANKS) {
+    return bankName;
+  }
+
+  // Try to match by full name (case-insensitive)
+  const lowerName = bankName.toLowerCase();
+  for (const [key, config] of Object.entries(SUPPORTED_BANKS)) {
+    if (config.name.toLowerCase() === lowerName) {
+      return key;
+    }
+  }
+
+  return null;
+}
+
+/**
  * Get parser function for a specific bank
- * @param {string} bankName - Name of the bank
+ * @param {string} bankName - Name of the bank (key or full name)
  * @returns {Function|null} Parser function or null if not available
  */
 export function getParser(bankName) {
-  const bankConfig = SUPPORTED_BANKS[bankName];
+  const normalizedName = normalizeBankName(bankName);
+  const bankConfig = SUPPORTED_BANKS[normalizedName];
 
   if (!bankConfig) {
     throw new Error(`Bank "${bankName}" is not supported`);
@@ -52,20 +79,21 @@ export function getParser(bankName) {
 
 /**
  * Check if a bank is supported
- * @param {string} bankName - Name of the bank
+ * @param {string} bankName - Name of the bank (key or full name)
  * @returns {boolean} True if bank is supported
  */
 export function isBankSupported(bankName) {
-  return bankName in SUPPORTED_BANKS;
+  return normalizeBankName(bankName) !== null;
 }
 
 /**
  * Check if parser is available for a bank
- * @param {string} bankName - Name of the bank
+ * @param {string} bankName - Name of the bank (key or full name)
  * @returns {boolean} True if parser is implemented
  */
 export function isParserAvailable(bankName) {
-  const bankConfig = SUPPORTED_BANKS[bankName];
+  const normalizedName = normalizeBankName(bankName);
+  const bankConfig = SUPPORTED_BANKS[normalizedName];
   return bankConfig && bankConfig.parser !== null;
 }
 
