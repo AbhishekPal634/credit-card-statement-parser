@@ -13,13 +13,13 @@ A full-stack web application for parsing credit card statements from PDF files. 
 
 ## 📋 Supported Banks
 
-| Bank                | Status         |
-| ------------------- | -------------- |
-| HDFC Bank           | ✅ Implemented |
-| ICICI Bank          | ✅ Implemented |
-| Axis Bank           | ✅ Implemented |
-| State Bank of India | ✅ Implemented |
-| Kotak Mahindra Bank | ⏳ Coming Soon |
+| Bank                | Status      |
+| ------------------- | ----------- |
+| HDFC Bank           | Implemented |
+| ICICI Bank          | Implemented |
+| Axis Bank           | Implemented |
+| State Bank of India | Implemented |
+| Kotak Mahindra Bank | Implemented |
 
 ## 🏗️ Architecture
 

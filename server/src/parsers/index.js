@@ -7,6 +7,7 @@ import { parseHdfcStatement, isHdfcStatement } from "./hdfcParser.js";
 import { parseIciciStatement, isIciciStatement } from "./iciciParser.js";
 import { parseAxisStatement, isAxisStatement } from "./axisParser.js";
 import { parseSbiStatement, isSbiStatement } from "./sbiParser.js";
+import { parseKotakStatement, isKotakStatement } from "./kotakParser.js";
 
 // Supported banks configuration
 const SUPPORTED_BANKS = {
@@ -30,8 +31,11 @@ const SUPPORTED_BANKS = {
     parser: parseSbiStatement,
     detector: isSbiStatement,
   },
-  // Add more banks here as needed
-  // kotak: { name: "Kotak Mahindra Bank", parser: parseKotakStatement, detector: isKotakStatement },
+  kotak: {
+    name: "Kotak Mahindra Bank",
+    parser: parseKotakStatement,
+    detector: isKotakStatement,
+  },
 };
 
 /**

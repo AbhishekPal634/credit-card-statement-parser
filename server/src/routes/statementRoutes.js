@@ -65,7 +65,7 @@ router.post("/parse-statement", upload.single("file"), async (req, res) => {
     if (!isBankSupported(bankName)) {
       return res.status(400).json({
         success: false,
-        error: `Bank "${bankName}" is not supported. Supported banks: HDFC Bank, ICICI Bank, Axis Bank, State Bank of India.`,
+        error: `Bank "${bankName}" is not supported. Supported banks: HDFC Bank, ICICI Bank, Axis Bank, State Bank of India, Kotak Mahindra Bank.`,
       });
     }
 
@@ -73,7 +73,7 @@ router.post("/parse-statement", upload.single("file"), async (req, res) => {
     if (!isParserAvailable(bankName)) {
       return res.status(501).json({
         success: false,
-        error: `Parser for "${bankName}" is not yet implemented. Supported banks: HDFC Bank, ICICI Bank, Axis Bank, State Bank of India.`,
+        error: `Parser for "${bankName}" is not yet implemented. Supported banks: HDFC Bank, ICICI Bank, Axis Bank, State Bank of India, Kotak Mahindra Bank.`,
       });
     }
 
